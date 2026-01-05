@@ -50,7 +50,7 @@ export default function Home() {
   const [detailedMetrics, setDetailedMetrics] = useState<any>(null);
 
   useEffect(() => {
-    fetch("http://localhost:8000/metrics")
+    fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/metrics`)
       .then((res) => res.json())
       .then((data) => {
         if (data && !data.error) {
@@ -63,7 +63,7 @@ export default function Home() {
       })
       .catch((err) => console.error("Failed to fetch metrics", err));
 
-    fetch("http://localhost:8000/detailed_metrics")
+    fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/detailed_metrics`)
       .then((res) => res.json())
       .then((data) => {
         if (data && !data.error) {
@@ -107,7 +107,7 @@ export default function Home() {
     };
 
     try {
-      const response = await fetch("http://localhost:8000/predict", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/predict`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
